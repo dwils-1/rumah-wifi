@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 type SearchParams = {
   lokasi?: string;
@@ -57,15 +61,11 @@ const providers = [
   },
 ];
 
-export default async function WilayahPage({
-  searchParams,
-}: {
-  searchParams: Promise<SearchParams>;
-}) {
-  const params = await searchParams;
-  const lokasi = params.lokasi || "";
-  const wilayahId = params.wilayah_id || "";
-  const provinsi = params.provinsi || "";
+function CatalogContent() {
+  const params = useSearchParams();
+  const lokasi = params.get("lokasi") || "";
+  const wilayahId = params.get("wilayah_id") || "";
+  const provinsi = params.get("provinsi") || "";
   const valid = Boolean(lokasi && wilayahId && provinsi);
 
   return (
@@ -73,13 +73,13 @@ export default async function WilayahPage({
       <header className="catalog-header">
         <Link href="/" className="catalog-brand">
           <span className="catalog-logo wifi-brand">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M5 17.5C16 7.5 32 7.5 43 17.5" />
-        <path d="M11 24C18.5 17.5 29.5 17.5 37 24" />
-        <path d="M17 30C21 26.5 27 26.5 31 30" />
-        <circle cx="24" cy="36" r="2.8" fill="currentColor" stroke="none" />
-      </svg>
-    </span>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M5 17.5C16 7.5 32 7.5 43 17.5" />
+              <path d="M11 24C18.5 17.5 29.5 17.5 37 24" />
+              <path d="M17 30C21 26.5 27 26.5 31 30" />
+              <circle cx="24" cy="36" r="2.8" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
           <span>
             <strong>RUMAH</strong>
             <small>WiFi</small>
@@ -117,7 +117,7 @@ export default async function WilayahPage({
                 <article className="catalog-card" key={provider.name}>
                   <div className={`catalog-icon ${provider.color}`}>
                     {provider.logo ? (
-                      <img src={provider.logo} alt={`Logo ${provider.name}`} />
+                      <img src={`/rumah-wifi${provider.logo}`} alt={`Logo ${provider.name}`} />
                     ) : (
                       <span>{provider.initial}</span>
                     )}
@@ -168,5 +168,19 @@ export default async function WilayahPage({
         © {new Date().getFullYear()} Rumah WiFi · Portal independen
       </footer>
     </main>
+  );
+}
+
+export default function WilayahPage() {
+  return (
+    <Suspense fallback={
+      <main className="catalog-page">
+        <section className="catalog-container">
+          <p>Memuat katalog wilayah...</p>
+        </section>
+      </main>
+    }>
+      <CatalogContent />
+    </Suspense>
   );
 }

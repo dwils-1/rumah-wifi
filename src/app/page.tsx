@@ -104,7 +104,7 @@ export default function Home() {
       provinsi: selected.province
     });
 
-    window.location.href = `/wilayah?${params.toString()}`;
+    window.location.href = `/rumah-wifi/wilayah/?${params.toString()}`;
   }
 
   return (
@@ -244,7 +244,7 @@ export default function Home() {
             {filteredProviders.map((provider) => (
               <a href={`#katalog-${providerCatalogIds[provider.name]}`} className="provider-card" key={provider.name}>
                 <span className={`provider-logo ${provider.color}`}>
-                  <img src={provider.logo} alt={`Logo ${provider.name}`} />
+                  <img src={`/rumah-wifi${provider.logo}`} alt={`Logo ${provider.name}`} />
                 </span>
                 <span className="provider-info">
                   <strong>{provider.name}</strong>
@@ -284,7 +284,7 @@ export default function Home() {
                   <div className="provider-catalog-heading">
                     <div className="provider-catalog-identity">
                       <img
-                        src={provider.logo}
+                        src={`/rumah-wifi${provider.logo}`}
                         alt={`Logo ${provider.nama}`}
                       />
                       <div>
@@ -376,7 +376,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="container footer-top">
-          <a href="/" className="brand footer-brand">
+          <a href="/rumah-wifi/" className="brand footer-brand">
             <span className="brand-mark wifi-brand">
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <path d="M5 17.5C16 7.5 32 7.5 43 17.5" />
