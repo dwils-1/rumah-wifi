@@ -1,0 +1,359 @@
+{
+  "indihome": {
+    "nama": "IndiHome",
+    "logo": "/logos/indihome.svg",
+    "biaya_pasang": 99000,
+    "paket": [
+      {
+        "id": "indihome-75",
+        "nama": "Paket 75 Mbps",
+        "kecepatan": "75 Mbps",
+        "promo": "3 bulan",
+        "harga": 230000,
+        "aktif": true
+      },
+      {
+        "id": "indihome-200",
+        "nama": "Paket 200 Mbps",
+        "kecepatan": "200 Mbps",
+        "promo": "3 bulan",
+        "harga": 240000,
+        "aktif": true
+      },
+      {
+        "id": "indihome-300",
+        "nama": "Paket 300 Mbps",
+        "kecepatan": "300 Mbps",
+        "promo": "6 bulan",
+        "harga": 270000,
+        "aktif": true
+      },
+      {
+        "id": "indihome-500-6",
+        "nama": "Paket 500 Mbps",
+        "kecepatan": "500 Mbps",
+        "promo": "6 bulan",
+        "harga": 300000,
+        "aktif": true
+      },
+      {
+        "id": "indihome-500-12",
+        "nama": "Paket 500 Mbps",
+        "kecepatan": "500 Mbps",
+        "promo": "1 tahun",
+        "harga": 350000,
+        "aktif": true
+      }
+    ]
+  },
+  "myrepublic": {
+    "nama": "MyRepublic",
+    "logo": "/logos/myrepublic.svg",
+    "biaya_pasang": null,
+    "paket": [
+      {
+        "id": "myrepublic-ring-10",
+        "nama": "Ring",
+        "kecepatan": "10 Mbps",
+        "promo": "",
+        "harga": 116550,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-ring-20",
+        "nama": "Ring",
+        "kecepatan": "20 Mbps",
+        "promo": "",
+        "harga": 127650,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-ekonomis-50",
+        "nama": "Ekonomis",
+        "kecepatan": "50 Mbps",
+        "promo": "",
+        "harga": 166500,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-neo-200",
+        "nama": "Neo",
+        "kecepatan": "200 Mbps",
+        "promo": "",
+        "harga": 233100,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-velo-250",
+        "nama": "Velo",
+        "kecepatan": "250 Mbps",
+        "promo": "",
+        "harga": 277500,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-silver-350",
+        "nama": "Silver",
+        "kecepatan": "350 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 444000,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-nexus-400",
+        "nama": "Nexus",
+        "kecepatan": "400 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 333000,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-prime-500",
+        "nama": "Prime",
+        "kecepatan": "500 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 555000,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-gold-500",
+        "nama": "Gold",
+        "kecepatan": "500 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 610500,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-wonder-750",
+        "nama": "Wonder",
+        "kecepatan": "750 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 721500,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-diamond-750",
+        "nama": "Diamond",
+        "kecepatan": "750 Mbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 777000,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-ultra-1000",
+        "nama": "Ultra",
+        "kecepatan": "1 Gbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 943500,
+        "aktif": true
+      },
+      {
+        "id": "myrepublic-platinum-1000",
+        "nama": "Platinum",
+        "kecepatan": "1 Gbps",
+        "promo": "Promo terbatas: gratis Vidio Lite",
+        "harga": 999000,
+        "aktif": true
+      }
+    ]
+  },
+  "biznet": {
+    "nama": "Biznet Home",
+    "logo": "/logos/biznet.svg",
+    "biaya_pasang": null,
+    "paket": [
+      {
+        "id": "biznet-home-0ds",
+        "nama": "Biznet Home 0DS",
+        "kecepatan": "100 Mbps",
+        "promo": "Promo bundling tersedia",
+        "harga": 175000,
+        "aktif": true
+      },
+      {
+        "id": "biznet-home-1ds",
+        "nama": "Biznet Home 1DS",
+        "kecepatan": "200 Mbps",
+        "promo": "Promo bundling tersedia",
+        "harga": 350000,
+        "aktif": true
+      },
+      {
+        "id": "biznet-home-2ds",
+        "nama": "Biznet Home 2DS",
+        "kecepatan": "250 Mbps",
+        "promo": "Promo bundling tersedia",
+        "harga": 550000,
+        "aktif": true
+      },
+      {
+        "id": "biznet-home-3ds",
+        "nama": "Biznet Home 3DS",
+        "kecepatan": "300 Mbps",
+        "promo": "Promo bundling tersedia",
+        "harga": 650000,
+        "aktif": true
+      }
+    ]
+  },
+  "cbn": {
+    "nama": "CBN FiberStar",
+    "logo": "/logos/cbn.svg",
+    "biaya_pasang": 0,
+    "paket": [
+      {
+        "id": "cbn-internet-only-1",
+        "nama": "Fiber 20 (Internet Only)",
+        "kecepatan": "40 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 193140,
+        "aktif": true,
+        "kategori": "Internet Only"
+      },
+      {
+        "id": "cbn-internet-only-2",
+        "nama": "Fiber 100 (Internet Only)",
+        "kecepatan": "200 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 226440,
+        "aktif": true,
+        "kategori": "Internet Only"
+      },
+      {
+        "id": "cbn-internet-only-3",
+        "nama": "Fiber 150 (Internet Only)",
+        "kecepatan": "300 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 259740,
+        "aktif": true,
+        "kategori": "Internet Only"
+      },
+      {
+        "id": "cbn-internet-only-4",
+        "nama": "Fiber 200 (Internet Only)",
+        "kecepatan": "400 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 381840,
+        "aktif": true,
+        "kategori": "Internet Only"
+      },
+      {
+        "id": "cbn-internet-dramaflix-5",
+        "nama": "Fiber 20 (Internet Dramaflix)",
+        "kecepatan": "90 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 209790,
+        "aktif": true,
+        "kategori": "Internet + DramaFlix"
+      },
+      {
+        "id": "cbn-internet-dramaflix-6",
+        "nama": "Fiber 100 (Internet Dramaflix)",
+        "kecepatan": "250 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 243090,
+        "aktif": true,
+        "kategori": "Internet + DramaFlix"
+      },
+      {
+        "id": "cbn-internet-dramaflix-7",
+        "nama": "Fiber 150 (Internet Dramaflix)",
+        "kecepatan": "350 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 276390,
+        "aktif": true,
+        "kategori": "Internet + DramaFlix"
+      },
+      {
+        "id": "cbn-internet-dramaflix-8",
+        "nama": "Fiber 200 (Internet Dramaflix)",
+        "kecepatan": "450 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 398490,
+        "aktif": true,
+        "kategori": "Internet + DramaFlix"
+      },
+      {
+        "id": "cbn-internet-dramaflix-9",
+        "nama": "Fiber 300 (Internet Dramaflix)",
+        "kecepatan": "550 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 498390,
+        "aktif": true,
+        "kategori": "Internet + DramaFlix"
+      },
+      {
+        "id": "cbn-internet-tv-10",
+        "nama": "Fiber 20 (Internet Tv)",
+        "kecepatan": "90 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 254190,
+        "aktif": true,
+        "kategori": "Internet + TV"
+      },
+      {
+        "id": "cbn-internet-tv-11",
+        "nama": "Fiber 100 (Internet Tv)",
+        "kecepatan": "250 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 287490,
+        "aktif": true,
+        "kategori": "Internet + TV"
+      },
+      {
+        "id": "cbn-internet-tv-12",
+        "nama": "Fiber 150 (Internet Tv)",
+        "kecepatan": "350 Mbps",
+        "promo": "Gratis biaya pemasangan",
+        "harga": 320790,
+        "aktif": true,
+        "kategori": "Internet + TV"
+      }
+    ]
+  },
+  "hifi": {
+    "nama": "Indosat HiFi",
+    "logo": "/logos/hifi.svg",
+    "biaya_pasang": 0,
+    "paket": [
+      {
+        "id": "hifi-100",
+        "nama": "HiFi Standard",
+        "kecepatan": "100 Mbps",
+        "promo": "Bayar 3 bulan Rp662.670",
+        "harga": 220890,
+        "aktif": true
+      },
+      {
+        "id": "hifi-300",
+        "nama": "HiFi Plus",
+        "kecepatan": "300 Mbps",
+        "promo": "Bayar 3 bulan Rp995.670",
+        "harga": 331890,
+        "aktif": true
+      },
+      {
+        "id": "hifi-500",
+        "nama": "HiFi Pro",
+        "kecepatan": "500 Mbps",
+        "promo": "Bayar 3 gratis 1 bulan Rp1.328.670",
+        "harga": 442890,
+        "aktif": true
+      },
+      {
+        "id": "hifi-1000",
+        "nama": "HiFi Pro Ultra",
+        "kecepatan": "1 Gbps",
+        "promo": "Bayar 3 gratis 1 bulan Rp3.326.670",
+        "harga": 1108890,
+        "aktif": true
+      }
+    ]
+  },
+  "xl-satu": {
+    "nama": "XL HOME",
+    "logo": "/logos/xlhome.svg",
+    "biaya_pasang": null,
+    "paket": []
+  }
+}
