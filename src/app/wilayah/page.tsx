@@ -3,63 +3,60 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import paketInternetData from "../../data/paket-internet.json";
 
-type SearchParams = {
-  lokasi?: string;
-  wilayah_id?: string;
-  provinsi?: string;
+type PaketInternet = {
+  id: string;
+  nama: string;
+  kecepatan: string;
+  promo: string;
+  kategori?: string;
+  harga: number;
+  aktif: boolean;
 };
 
-const providers = [
-  {
-    name: "IndiHome",
-    initial: "I",
-    logo: "/logos/indihome.svg",
-    category: "Internet rumah",
-    description: "Pilihan layanan internet rumah dari IndiHome.",
-    color: "isp-indihome",
+type ProviderPaket = {
+  nama: string;
+  logo: string;
+  biaya_pasang: number | null;
+  paket: PaketInternet[];
+};
+
+const katalogPaket = paketInternetData as Record<string, ProviderPaket>;
+
+const providerInfo: Record<string, { kategori: string; deskripsi: string }> = {
+  indihome: {
+    kategori: "Internet rumah",
+    deskripsi: "Pilihan layanan internet rumah IndiHome.",
   },
-  {
-    name: "MyRepublic",
-    initial: "M",
-    logo: "/logos/myrepublic.svg",
-    category: "Internet fiber",
-    description: "Pilihan layanan internet fiber MyRepublic.",
-    color: "isp-myrepublic",
+  myrepublic: {
+    kategori: "Internet fiber",
+    deskripsi: "Pilihan layanan internet fiber MyRepublic.",
   },
-  {
-    name: "Biznet",
-    initial: "B",
-    logo: "/logos/biznet.svg",
-    category: "Internet fiber",
-    description: "Pilihan layanan internet rumah dari Biznet.",
-    color: "isp-biznet",
+  biznet: {
+    kategori: "Internet fiber",
+    deskripsi: "Pilihan layanan internet rumah Biznet.",
   },
-  {
-    name: "CBN",
-    initial: "C",
-    logo: "/logos/cbn.svg",
-    category: "Internet rumah",
-    description: "Pilihan layanan internet dari CBN.",
-    color: "isp-cbn",
+  cbn: {
+    kategori: "Internet rumah",
+    deskripsi: "Pilihan layanan internet CBN.",
   },
-  {
-    name: "HiFi",
-    initial: "H",
-    logo: "/logos/hifi.svg",
-    category: "Internet rumah",
-    description: "Pilihan layanan internet dari HiFi.",
-    color: "isp-hifi",
+  hifi: {
+    kategori: "Internet rumah",
+    deskripsi: "Pilihan layanan internet Indosat HiFi.",
   },
-  {
-    name: "XL HOME",
-    initial: "X",
-    logo: "/logos/xlhome.svg",
-    category: "Internet rumah",
-    description: "Pilihan layanan internet rumah XL HOME.",
-    color: "isp-xlsatu",
+  "xl-satu": {
+    kategori: "Internet rumah",
+    deskripsi: "Pilihan layanan internet XL HOME.",
   },
-];
+};
+
+const formatRupiah = (harga: number) =>
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(harga);
 
 function CatalogContent() {
   const params = useSearchParams();
@@ -94,9 +91,9 @@ function CatalogContent() {
         {valid ? (
           <>
             <div className="catalog-eyebrow">KATALOG INTERNET WiFi</div>
-            <h1>Pilih provider internet</h1>
+            <h1>Pilihan paket internet</h1>
             <p className="catalog-intro">
-              Temukan pilihan layanan internet dari berbagai provider.
+              Bandingkan pilihan provider, kecepatan, dan harga paket internet.
             </p>
 
             <div className="catalog-location">
@@ -107,49 +104,103 @@ function CatalogContent() {
 
             <div className="catalog-heading">
               <div>
-                <h2>Daftar provider</h2>
-                <p>{providers.length} provider tersedia dalam katalog</p>
+                <h2>Katalog provider</h2>
+                <p>{Object.keys(katalogPaket).length} provider dalam katalog</p>
               </div>
             </div>
 
-            <div className="catalog-grid">
-              {providers.map((provider) => (
-                <article className="catalog-card" key={provider.name}>
-                  <div className={`catalog-icon ${provider.color}`}>
-                    {provider.logo ? (
-                      <img src={`/rumah-wifi${provider.logo}`} alt={`Logo ${provider.name}`} />
+            <div className="catalog-provider-grid">
+              {Object.entries(katalogPaket).map(([providerId, provider]) => {
+                const info = providerInfo[providerId] || {
+                  kategori: "Internet rumah",
+                  deskripsi: "Pilihan layanan internet.",
+                };
+                const paketAktif = provider.paket.filter((paket) => paket.aktif);
+
+                return (
+                  <article className="catalog-provider-card" key={providerId}>
+                    <div className="catalog-provider-heading">
+                      <div className="catalog-provider-logo">
+                        <img
+                          src={`/rumah-wifi${provider.logo}`}
+                          alt={`Logo ${provider.nama}`}
+                        />
+                      </div>
+                      <div className="catalog-provider-title">
+                        <span>{info.kategori}</span>
+                        <h3>{provider.nama}</h3>
+                        <p>{paketAktif.length} pilihan paket aktif</p>
+                      </div>
+                    </div>
+
+                    <p className="catalog-provider-description">
+                      {info.deskripsi}
+                    </p>
+
+                    {paketAktif.length > 0 ? (
+                      <div className="catalog-package-list">
+                        {paketAktif.map((paket) => (
+                          <div className="catalog-package-item" key={paket.id}>
+                            <div className="catalog-package-main">
+                              <strong>{paket.kecepatan}</strong>
+                              <span>{paket.nama}</span>
+                              {paket.kategori && (
+                                <small>{paket.kategori}</small>
+                              )}
+                              {paket.promo && (
+                                <small className="catalog-package-promo">
+                                  {paket.promo}
+                                </small>
+                              )}
+                            </div>
+
+                            <div className="catalog-package-price">
+                              <strong>{formatRupiah(paket.harga)}</strong>
+                              <small>/bulan</small>
+                            </div>
+
+                            <a
+                              className="catalog-package-button"
+                              href={`https://wa.me/6281908999242?text=${encodeURIComponent(
+                                `Halo, saya ingin bertanya tentang ${provider.nama} - ${paket.nama} (${paket.kecepatan}) dengan harga ${formatRupiah(paket.harga)} per bulan untuk wilayah ${lokasi}, ${provinsi}. Mohon informasi ketersediaan jaringan dan biaya pemasangan.`
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Tanya
+                            </a>
+                          </div>
+                        ))}
+                      </div>
                     ) : (
-                      <span>{provider.initial}</span>
+                      <div className="catalog-no-package">
+                        Informasi paket untuk provider ini belum tersedia.
+                        Silakan hubungi sales untuk informasi lebih lanjut.
+                      </div>
                     )}
-                  </div>
-                  <div className="catalog-card-content">
-                    <span className="catalog-category">
-                      {provider.category}
-                    </span>
-                    <h3>{provider.name}</h3>
-                    <p>{provider.description}</p>
-                    <a
-                      className="catalog-button"
-                      href={`https://wa.me/6281908999242?text=${encodeURIComponent(
-                        `Halo, saya ingin bertanya tentang paket ${provider.name} untuk wilayah ${lokasi}, ${provinsi}.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Tanya paket <span>↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+
+                    {provider.biaya_pasang !== null && (
+                      <div className="catalog-installation">
+                        Biaya pemasangan:{" "}
+                        <strong>
+                          {provider.biaya_pasang === 0
+                            ? "Gratis"
+                            : formatRupiah(provider.biaya_pasang)}
+                        </strong>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
 
             <div className="catalog-disclaimer">
               <strong>Informasi katalog</strong>
               <p>
-                Katalog ini menampilkan pilihan nama provider, bukan jaminan
-                bahwa jaringan tersedia di alamat Anda. Harga, kecepatan,
-                promo, dan cakupan layanan harus dikonfirmasi kepada sales
-                masing-masing provider.
+                Harga dan promo dapat berubah. Katalog ini bukan jaminan
+                ketersediaan jaringan di alamat Anda. Konfirmasi harga,
+                biaya pemasangan, promo, dan cakupan layanan kepada sales
+                sebelum berlangganan.
               </p>
             </div>
           </>
@@ -173,13 +224,15 @@ function CatalogContent() {
 
 export default function WilayahPage() {
   return (
-    <Suspense fallback={
-      <main className="catalog-page">
-        <section className="catalog-container">
-          <p>Memuat katalog wilayah...</p>
-        </section>
-      </main>
-    }>
+    <Suspense
+      fallback={
+        <main className="catalog-page">
+          <section className="catalog-container">
+            <p>Memuat katalog wilayah...</p>
+          </section>
+        </main>
+      }
+    >
       <CatalogContent />
     </Suspense>
   );
