@@ -13,13 +13,23 @@ const siteUrl = "https://dwils-1.github.io/rumah-wifi";
 const semuaWilayah = wilayahData as Wilayah[];
 
 function slugify(value: string) {
-  return value
+  const match = value.match(
+    /^(Kabupaten Administrasi|Kabupaten|Kota Administrasi|Kota)\s+/i,
+  );
+
+  const prefix = match
+    ? match[1].toLowerCase().replace(/\s+/g, "-")
+    : "";
+
+  const nama = value
+    .replace(/^(Kabupaten Administrasi|Kabupaten|Kota Administrasi|Kota)\s+/i, "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/^(kabupaten administrasi|kabupaten|kota administrasi|kota)\s+/i, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+  return [prefix, nama].filter(Boolean).join("-");
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
